@@ -32,6 +32,7 @@ nav:
   - Guides:
       - Chat: guides/chat.md
       - OCR: guides/ocr.md
+      - Translation: guides/translation.md
       - Speech to text: guides/speech-to-text.md
       - How EnsureReadyAsync works: ensure-ready.md
   - Model catalog: catalog.md

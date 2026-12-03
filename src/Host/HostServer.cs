@@ -5,6 +5,7 @@ using CommunityToolkit.AI.Protocol;
 using CommunityToolkit.AI.Protocol.Chat;
 using CommunityToolkit.AI.Protocol.Ocr;
 using CommunityToolkit.AI.Protocol.Runtime;
+using CommunityToolkit.AI.Protocol.Translation;
 
 namespace CommunityToolkit.AI.Host;
 
@@ -64,6 +65,7 @@ internal sealed class HostServer
                 (IChatAdapter chat, ChatContract.Complete) => await ChatCompleteAsync(chat, session, call).ConfigureAwait(false),
                 (IChatAdapter, ChatContract.Reset) => ResetSession(session),
                 (IOcrAdapter ocr, OcrContract.Recognize) => await OcrRecognizeAsync(ocr, session, call).ConfigureAwait(false),
+                (ITranslationAdapter translation, TranslationContract.Translate) => await TranslateAsync(translation, session, call).ConfigureAwait(false),
                 _ => throw new RpcException(ErrorCodes.NotSupported, $"'{call.Method}' is not supported by the {_adapter.Task} host for contract {session.ContractVersion}."),
             };
         }
@@ -142,6 +144,27 @@ internal sealed class HostServer
         using var turn = await _scheduler.EnterAsync(session.ClientProcessId, ct).ConfigureAwait(false);
         var result = await Task.Factory.StartNew(() => ocr.Recognize(request, ct), ct, TaskCreationOptions.LongRunning, TaskScheduler.Default).ConfigureAwait(false);
         return JsonSerializer.SerializeToElement(result, OcrJsonContext.Default.OcrRecognizeResult);
+    }
+
+    private async Task<JsonElement?> TranslateAsync(ITranslationAdapter translation, HostSession session, RpcIncomingCall call)
+    {
+        const int MaxChars = 32 * 1024;
+        var request = call.Payload?.Deserialize(TranslationJsonContext.Default.TranslationRequest) ?? throw new RpcException(ErrorCodes.InvalidRequest, "Missing payload.");
+        if (request.Text.Length > MaxChars || string.IsNullOrWhiteSpace(request.TargetLanguage) || request.TargetLanguage.Length > 64 || request.SourceLanguage?.Length > 64)
+        {
+            throw new RpcException(ErrorCodes.InvalidRequest, "Invalid translation request.");
+        }
+
+        var ct = call.CancellationToken;
+        using var turn = await _scheduler.EnterAsync(session.ClientProcessId, ct).ConfigureAwait(false);
+        if (string.IsNullOrWhiteSpace(request.Text))
+        {
+            return JsonSerializer.SerializeToElement(new TranslationResult { Text = request.Text, ModelId = _model.Id }, TranslationJsonContext.Default.TranslationResult);
+        }
+
+        var result = await Task.Factory.StartNew(() => translation.Translate(request, ct), ct, TaskCreationOptions.LongRunning, TaskScheduler.Default).ConfigureAwait(false);
+        result.ModelId = _model.Id;
+        return JsonSerializer.SerializeToElement(result, TranslationJsonContext.Default.TranslationResult);
     }
 
     private static void ValidateChat(ChatCompletionRequest request)

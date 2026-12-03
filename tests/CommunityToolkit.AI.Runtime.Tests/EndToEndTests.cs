@@ -1,5 +1,6 @@
 using CommunityToolkit.AI.Chat;
 using CommunityToolkit.AI.Ocr;
+using CommunityToolkit.AI.Translation;
 using Microsoft.Extensions.AI;
 
 namespace CommunityToolkit.AI.Runtime.Tests;
@@ -61,6 +62,21 @@ public class EndToEndTests(SiteFixture site) : IClassFixture<SiteFixture>
         Assert.Equal("Echo: again", (await second.GetResponseAsync("again")).Text);
         Assert.Single(SiteFixture.ProcessesUnder(home, "host"));
         Assert.Single(SiteFixture.ProcessesUnder(home, "broker"));
+    }
+
+    [Fact]
+    public async Task Translation_RoundTripsThroughTheHost()
+    {
+        site.UseFreshHome();
+        var model = TranslationModel.FromCatalog("test-echo-translation", AcceptAll);
+        await model.EnsureReadyAsync();
+        await using TranslationClient client = await model.GetClientAsync();
+
+        var result = await client.TranslateAsync("Hello\nworld", "fr-FR", new TranslationOptions { SourceLanguage = "English" });
+        Assert.Equal("[fr-FR] Hello\nworld", result.Text);
+        Assert.Equal("test-echo-translation", result.ModelId);
+        Assert.Equal("", await client.TranslateTextAsync("  ", "de"));
+        await Assert.ThrowsAsync<ArgumentException>(() => client.TranslateAsync("hi", " "));
     }
 
     [Fact]

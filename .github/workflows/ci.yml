@@ -69,14 +69,14 @@ jobs:
           if ('${{ github.event_name }}' -eq 'pull_request') {
             dotnet run --project tools/LocalAI.Tools -c $env:CONFIGURATION --no-build -- affected --base origin/${{ github.base_ref }}
           } else {
-            "packages=CommunityToolkit.AI.Chat,CommunityToolkit.AI.Core,CommunityToolkit.AI.Ocr,CommunityToolkit.AI.SpeechToText" >> $env:GITHUB_OUTPUT
+            "packages=CommunityToolkit.AI.Chat,CommunityToolkit.AI.Core,CommunityToolkit.AI.Ocr,CommunityToolkit.AI.SpeechToText,CommunityToolkit.AI.Translation" >> $env:GITHUB_OUTPUT
             "runtime=true" >> $env:GITHUB_OUTPUT
           }
 
       - name: Pack client packages
         if: matrix.rid == 'win-x64'
         run: |
-          foreach ($p in 'Core','Chat','SpeechToText','Ocr') {
+          foreach ($p in 'Core','Chat','SpeechToText','Ocr','Translation') {
             dotnet pack src/$p -c $env:CONFIGURATION --no-build -o artifacts/packages -p:MinVerDefaultPreReleaseIdentifiers=${{ inputs.prerelease-label }}
           }
 

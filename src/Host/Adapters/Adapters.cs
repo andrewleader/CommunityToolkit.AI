@@ -36,6 +36,8 @@ internal static class AdapterRegistry
         EchoChatAdapter.Id => new EchoChatAdapter(model),
         GenAIChatAdapter.Id => new GenAIChatAdapter(model),
         PaddleOcrAdapter.Id => new PaddleOcrAdapter(model),
+        GenAITranslationAdapter.Id => new GenAITranslationAdapter(model),
+        EchoTranslationAdapter.Id => new EchoTranslationAdapter(),
         _ => null,
     };
 }

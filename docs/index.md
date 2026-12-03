@@ -31,6 +31,7 @@ Console.WriteLine(response.Text);
 |---|---|
 | `CommunityToolkit.AI.Chat` | `ChatModel` and an `IChatClient` |
 | `CommunityToolkit.AI.Ocr` | `OcrModel` and `OcrClient` (preview API) |
+| `CommunityToolkit.AI.Translation` | `TranslationModel` and `TranslationClient` (CPU translation with `qwen-2.5-1.5b-translate`) |
 | `CommunityToolkit.AI.SpeechToText` | `SpeechToTextModel` and `SpeechToTextClient` (preview API; the runtime adapter is in progress) |
 | `CommunityToolkit.AI.Core` | Shared by the task packages: `Model`, status, progress, errors and options |
 

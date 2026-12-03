@@ -28,7 +28,7 @@ Authenticode signing are on the [roadmap](docs/architecture.md#not-yet-implement
 
 | Path | Contents |
 |---|---|
-| `src/Core`, `src/Chat`, `src/Ocr`, `src/SpeechToText` | Client NuGet packages |
+| `src/Core`, `src/Chat`, `src/Translation`, `src/Ocr`, `src/SpeechToText` | Client NuGet packages |
 | `src/Protocol` | Wire protocol, task contracts, trust (Ed25519 manifests, verified downloads) |
 | `src/Broker`, `src/Host` | `broker.exe` and `host.exe` |
 | `catalog/models` | Model catalog entries (files stay on Hugging Face, pinned by commit) |

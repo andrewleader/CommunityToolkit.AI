@@ -28,6 +28,7 @@ internal static class SupportedContracts
     {
         ["chat"] = ["1.0"],
         ["ocr"] = ["0.1"],
+        ["translation"] = ["0.1"],
         ["speech-to-text"] = ["0.1"],
     };
 

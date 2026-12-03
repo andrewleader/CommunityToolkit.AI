@@ -9,7 +9,7 @@ namespace CommunityToolkit.AI.Tools;
 
 internal static class FeedCommands
 {
-    public static readonly string[] PackageIds = ["CommunityToolkit.AI.Core", "CommunityToolkit.AI.Chat", "CommunityToolkit.AI.SpeechToText", "CommunityToolkit.AI.Ocr"];
+    public static readonly string[] PackageIds = ["CommunityToolkit.AI.Core", "CommunityToolkit.AI.Chat", "CommunityToolkit.AI.SpeechToText", "CommunityToolkit.AI.Ocr", "CommunityToolkit.AI.Translation"];
 
     /// <summary>Size budgets from spec 4.1: Core at most 1 MB, each task package at most 500 KB.</summary>
     private static long Budget(string id) => id == "CommunityToolkit.AI.Core" ? 1024 * 1024 : 500 * 1024;
@@ -101,7 +101,7 @@ internal static class FeedCommands
                 affected.UnionWith(PackageIds);
             }
 
-            foreach (var (folder, id) in new[] { ("Chat", "CommunityToolkit.AI.Chat"), ("Ocr", "CommunityToolkit.AI.Ocr"), ("SpeechToText", "CommunityToolkit.AI.SpeechToText") })
+            foreach (var (folder, id) in new[] { ("Chat", "CommunityToolkit.AI.Chat"), ("Ocr", "CommunityToolkit.AI.Ocr"), ("Translation", "CommunityToolkit.AI.Translation"), ("SpeechToText", "CommunityToolkit.AI.SpeechToText") })
             {
                 if (file.StartsWith($"src/{folder}/") || file.StartsWith($"src/Protocol/{folder}/"))
                 {

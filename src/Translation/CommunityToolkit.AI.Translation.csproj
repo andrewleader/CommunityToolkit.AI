@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>$(ClientTargetFramework)</TargetFramework>
+    <AssemblyName>CommunityToolkit.AI.Translation</AssemblyName>
+    <RootNamespace>CommunityToolkit.AI.Translation</RootNamespace>
+    <IsPackable>true</IsPackable>
+    <PackageId>CommunityToolkit.AI.Translation</PackageId>
+    <Description>Local text translation for Windows apps. Inference runs out-of-process in the shared CommunityToolkit.AI runtime.</Description>
+    <PackageTags>ai;local;translation;llm;windows</PackageTags>
+    <MinVerTagPrefix>translation-v</MinVerTagPrefix>
+    <IsAotCompatible>true</IsAotCompatible>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="$(ProtocolDir)Translation\**\*.cs" LinkBase="Protocol\Translation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Core\CommunityToolkit.AI.Core.csproj" />
+    <PackageReference Include="MinVer" Version="6.0.0" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

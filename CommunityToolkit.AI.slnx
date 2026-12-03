@@ -4,6 +4,7 @@
     <Project Path="src/Chat/CommunityToolkit.AI.Chat.csproj" />
     <Project Path="src/SpeechToText/CommunityToolkit.AI.SpeechToText.csproj" />
     <Project Path="src/Ocr/CommunityToolkit.AI.Ocr.csproj" />
+    <Project Path="src/Translation/CommunityToolkit.AI.Translation.csproj" />
     <Project Path="src/Protocol/CommunityToolkit.AI.Protocol.csproj" />
     <Project Path="src/Broker/Broker.csproj" />
     <Project Path="src/Host/Host.csproj" />

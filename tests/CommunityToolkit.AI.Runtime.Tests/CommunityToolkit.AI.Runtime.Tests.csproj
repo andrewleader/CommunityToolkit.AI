@@ -4,6 +4,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\..\src\Chat\CommunityToolkit.AI.Chat.csproj" />
     <ProjectReference Include="..\..\src\Ocr\CommunityToolkit.AI.Ocr.csproj" />
+    <ProjectReference Include="..\..\src\Translation\CommunityToolkit.AI.Translation.csproj" />
     <ProjectReference Include="..\..\src\Protocol\CommunityToolkit.AI.Protocol.csproj" />
     <ProjectReference Include="..\..\tools\LocalAI.Tools\LocalAI.Tools.csproj" />
     <!-- Built so the tests can pack them into a runtime.zip; not referenced as assemblies. -->

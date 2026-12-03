@@ -144,6 +144,7 @@ public sealed class SiteFixture : IAsyncLifetime
                 Echo("test-other-chat", "chat", "test-echo"),
                 Echo("test-corrupt-chat", "chat", "test-echo", file: corrupt),
                 Echo("test-ocr", "ocr", "test-ocr-missing"),
+                Echo("test-echo-translation", "translation", "test-echo-translation"),
             ],
         };
         WriteSigned(Path.Combine("catalog", "catalog.json"), TrustPurposes.Catalog, JsonSerializer.SerializeToUtf8Bytes(catalog, TrustJsonContext.Default.CatalogDocument));
