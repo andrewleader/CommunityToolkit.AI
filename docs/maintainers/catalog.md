@@ -44,5 +44,11 @@ conversion of `Qwen/Qwen2.5-1.5B-Instruct` (Apache-2.0). Qwen does not publish a
 `onnx-community` builds target Transformers.js rather than GenAI. Replacing it with a publisher-provided build (or our own
 conversion, which would mean hosting files ourselves) is an open decision.
 
+`ppocr-v5-english` uses `monkt/paddleocr-onnx`, a community ONNX conversion of the PaddleOCR PP-OCRv5 server detector
+(`detection/v5/det.onnx`) and English mobile recognizer (`languages/english/`), Apache-2.0. Its adapter `ort-ppocr`
+expects `det.onnx`, `rec.onnx` and `dict.txt` in the model directory (override with the `detector`, `recognizer` and
+`dictionary` parameters; `maxSide` caps the detector input, default 960). The entry is assembled from three
+`catalog add --include <file>` runs whose `files` are merged.
+
 `test-echo` is the hidden smoke-test model. Its single tiny file exists only so the whole acquisition path runs; the
 `test-echo` adapter replies with an echo.

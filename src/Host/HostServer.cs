@@ -3,6 +3,7 @@ using System.Threading.Channels;
 using CommunityToolkit.AI.Host.Adapters;
 using CommunityToolkit.AI.Protocol;
 using CommunityToolkit.AI.Protocol.Chat;
+using CommunityToolkit.AI.Protocol.Ocr;
 using CommunityToolkit.AI.Protocol.Runtime;
 
 namespace CommunityToolkit.AI.Host;
@@ -62,6 +63,7 @@ internal sealed class HostServer
             {
                 (IChatAdapter chat, ChatContract.Complete) => await ChatCompleteAsync(chat, session, call).ConfigureAwait(false),
                 (IChatAdapter, ChatContract.Reset) => ResetSession(session),
+                (IOcrAdapter ocr, OcrContract.Recognize) => await OcrRecognizeAsync(ocr, session, call).ConfigureAwait(false),
                 _ => throw new RpcException(ErrorCodes.NotSupported, $"'{call.Method}' is not supported by the {_adapter.Task} host for contract {session.ContractVersion}."),
             };
         }
@@ -126,6 +128,20 @@ internal sealed class HostServer
         var result = await generation.ConfigureAwait(false);
         result.ModelId = _model.Id;
         return JsonSerializer.SerializeToElement(result, ChatJsonContext.Default.ChatCompletionResult);
+    }
+
+    private async Task<JsonElement?> OcrRecognizeAsync(IOcrAdapter ocr, HostSession session, RpcIncomingCall call)
+    {
+        var request = call.Payload?.Deserialize(OcrJsonContext.Default.OcrRecognizeRequest) ?? throw new RpcException(ErrorCodes.InvalidRequest, "Missing payload.");
+        if (request.Image.Length == 0)
+        {
+            throw new RpcException(ErrorCodes.InvalidRequest, "An image is required.");
+        }
+
+        var ct = call.CancellationToken;
+        using var turn = await _scheduler.EnterAsync(session.ClientProcessId, ct).ConfigureAwait(false);
+        var result = await Task.Factory.StartNew(() => ocr.Recognize(request, ct), ct, TaskCreationOptions.LongRunning, TaskScheduler.Default).ConfigureAwait(false);
+        return JsonSerializer.SerializeToElement(result, OcrJsonContext.Default.OcrRecognizeResult);
     }
 
     private static void ValidateChat(ChatCompletionRequest request)

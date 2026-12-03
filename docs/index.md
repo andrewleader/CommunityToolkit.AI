@@ -1,6 +1,6 @@
 # Local AI for Windows apps
 
-CommunityToolkit.AI gives any Windows app, packaged or unpackaged, a small API for local models: chat today, with OCR and
+CommunityToolkit.AI gives any Windows app, packaged or unpackaged, a small API for local models: chat and OCR today, with
 speech to text on the way.
 
 ```csharp
@@ -30,7 +30,7 @@ Console.WriteLine(response.Text);
 | Package | What it gives you |
 |---|---|
 | `CommunityToolkit.AI.Chat` | `ChatModel` and an `IChatClient` |
-| `CommunityToolkit.AI.Ocr` | `OcrModel` and `OcrClient` (preview API; the runtime adapter is in progress) |
+| `CommunityToolkit.AI.Ocr` | `OcrModel` and `OcrClient` (preview API) |
 | `CommunityToolkit.AI.SpeechToText` | `SpeechToTextModel` and `SpeechToTextClient` (preview API; the runtime adapter is in progress) |
 | `CommunityToolkit.AI.Core` | Shared by the task packages: `Model`, status, progress, errors and options |
 

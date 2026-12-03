@@ -1,4 +1,5 @@
 using CommunityToolkit.AI.Protocol.Chat;
+using CommunityToolkit.AI.Protocol.Ocr;
 
 namespace CommunityToolkit.AI.Host.Adapters;
 
@@ -21,12 +22,20 @@ internal interface IChatAdapter : ITaskAdapter
     ChatCompletionResult Generate(IDisposable? session, ChatCompletionRequest request, Action<string> onText, CancellationToken ct);
 }
 
+/// <summary>Internal OCR API that every supported OCR contract version is translated into.</summary>
+internal interface IOcrAdapter : ITaskAdapter
+{
+    /// <summary>Recognizes text in an encoded image. Runs on a dedicated thread.</summary>
+    OcrRecognizeResult Recognize(OcrRecognizeRequest request, CancellationToken ct);
+}
+
 internal static class AdapterRegistry
 {
     public static ITaskAdapter? Create(string adapterId, ModelInfo model) => adapterId switch
     {
         EchoChatAdapter.Id => new EchoChatAdapter(model),
         GenAIChatAdapter.Id => new GenAIChatAdapter(model),
+        PaddleOcrAdapter.Id => new PaddleOcrAdapter(model),
         _ => null,
     };
 }

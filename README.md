@@ -20,8 +20,8 @@ Docs: https://andrewleader.github.io/CommunityToolkit.AI/ — start with the
 
 ## Status
 
-Preview. Chat works end to end on CPU with `qwen-2.5-1.5b-instruct`. The OCR and speech-to-text packages publish their
-APIs and contracts; their runtime adapters, GPU/NPU execution providers through Windows ML, the host sandbox and
+Preview. Chat works end to end on CPU with `qwen-2.5-1.5b-instruct`, and OCR on CPU with `ppocr-v5-english`. The
+speech-to-text package publishes its API and contract; its runtime adapter, GPU/NPU execution providers through Windows ML, the host sandbox and
 Authenticode signing are on the [roadmap](docs/architecture.md#not-yet-implemented).
 
 ## Repository

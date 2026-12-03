@@ -1,14 +1,13 @@
 # OCR
 
 !!! warning "Preview"
-    The `CommunityToolkit.AI.Ocr` API and its task contract (0.1) are published so apps can start building against them.
-    The runtime's OCR adapter and the shared-memory data plane land in sprint 7, and no OCR model is in the catalog yet.
-    Until then `EnsureReadyAsync` raises `ModelUnknownException` for OCR ids.
+    The `CommunityToolkit.AI.Ocr` API and its task contract (0.1) may still change. Images currently travel over the pipe
+    as base64 (up to 32 MB); the shared-memory data plane lands in sprint 7.
 
 ```csharp
 using CommunityToolkit.AI.Ocr;
 
-var model = OcrModel.FromCatalog("<ocr-model-id>");
+var model = OcrModel.FromCatalog("ppocr-v5-english");
 await model.EnsureReadyAsync();
 await using OcrClient client = await model.GetClientAsync();
 
@@ -21,3 +20,10 @@ foreach (OcrLine line in result.Lines)
 ```
 
 Input and result types (`OcrResult`, `OcrLine`, `OcrBounds`) belong to this package; they are not shared with other tasks.
+
+## Model
+
+`ppocr-v5-english` runs the PP-OCRv5 text detector and English recognizer on the CPU (about 96 MB). It reads horizontal
+text in English and works best on printed text; `OcrOptions.Language` is currently a hint that the model ignores. Lines
+come back in reading order with axis-aligned pixel bounds and a confidence; lines below 0.5 confidence are dropped.
+Images with an alpha channel are composited onto white, and images above 40 megapixels are rejected.

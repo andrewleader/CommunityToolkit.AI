@@ -1,0 +1,45 @@
+{
+  "id": "ppocr-v5-english",
+  "task": "ocr",
+  "version": "1.0.0",
+  "displayName": "PP-OCRv5 English (CPU)",
+  "license": {
+    "id": "Apache-2.0",
+    "url": "https://huggingface.co/monkt/paddleocr-onnx",
+    "requiresAcceptance": true
+  },
+  "hardware": {
+    "minMemoryMB": 1024,
+    "eps": [
+      "cpu"
+    ]
+  },
+  "adapter": {
+    "id": "ort-ppocr",
+    "parameters": {}
+  },
+  "hfRepo": "monkt/paddleocr-onnx",
+  "hfRevision": "7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65",
+  "files": [
+    {
+      "path": "det.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/detection/v5/det.onnx",
+      "size": 88030804,
+      "sha256": "61824840edf6e74581898930b8091b1b2318f4b2705a2e8a40ad3de7ac480133"
+    },
+    {
+      "path": "rec.onnx",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/english/rec.onnx",
+      "size": 7830888,
+      "sha256": "4e16deb22c4da6468bdca539b2cd3c8687825538b67109177c47d359ab994cd7"
+    },
+    {
+      "path": "dict.txt",
+      "url": "https://huggingface.co/monkt/paddleocr-onnx/resolve/7b02d0a30a07ba2b92ad1ff5a8941ae2c633de65/languages/english/dict.txt",
+      "size": 1416,
+      "sha256": "e025a66d31f327ba0c232e03f407ae8d105e1e709e7ccb3f408aa778c24e70d6"
+    }
+  ],
+  "hidden": false,
+  "description": "PP-OCRv5 text detector and English recognizer (ONNX) from PaddleOCR. Runs on the CPU."
+}

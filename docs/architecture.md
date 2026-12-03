@@ -44,4 +44,4 @@ lower minor wins. The runtime serves several majors of a task side by side; a cl
 
 These parts of the plan are scheduled for later sprints: Windows ML execution providers (GPU/NPU) and the
 `ExecutionProviderCatalog`, the restricted-token / AppContainer host sandbox, the shared-memory data plane for images and
-audio, the OCR and speech adapters, Authenticode signing, and the C ABI for non-.NET apps.
+audio, the speech adapter, Authenticode signing, and the C ABI for non-.NET apps.
